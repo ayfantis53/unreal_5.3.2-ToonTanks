@@ -26,7 +26,7 @@ ATT_Base_pawn::ATT_Base_pawn()
  	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	// Capsule setup
+	// Capsule setup.
 	capsule_comp_           = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Capsule Collider"));
 	capsule_comp_->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Block);
 	SetRootComponent(capsule_comp_);

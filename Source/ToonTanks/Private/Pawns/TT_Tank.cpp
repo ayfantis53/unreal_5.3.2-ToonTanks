@@ -22,14 +22,14 @@ ATT_Tank::ATT_Tank()
     set_up_meshes();
     set_up_input();
     
-    // Set Capsule Component Properties
+    // Set Capsule Component Properties.
     capsule_comp_->SetCapsuleHalfHeight(77.f);
     capsule_comp_->SetCapsuleRadius(75.f);
 
-    // Set Projectile Spawn Properties
+    // Set Projectile Spawn Properties.
     projectile_spawn_point_->SetRelativeLocation(FVector(150.f, 10.f, 90.f));
 
-    // get camera setup correctly
+    // get camera setup correctly.
     spring_arm_                           = CreateDefaultSubobject<USpringArmComponent>(TEXT("Spring Arm"));
     spring_arm_->TargetArmLength          = 600.f;
     spring_arm_->SetRelativeRotation(FRotator(-33.f, 0.f, 0.f));
@@ -42,7 +42,7 @@ ATT_Tank::ATT_Tank()
     camera_                               = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
     camera_->SetupAttachment(spring_arm_);
 
-    // need to make tank actually move
+    // need to make tank actually move.
     floating_pawn_movement_               = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("Floating Pawn Movement"));
 
 }
@@ -51,7 +51,7 @@ auto ATT_Tank::BeginPlay() -> void
 {
     Super::BeginPlay();
 
-    // Add input mapping context
+    // Add input mapping context.
     player_controller_ref_ = Cast<APlayerController>(GetController());
 
     if (player_controller_ref_)

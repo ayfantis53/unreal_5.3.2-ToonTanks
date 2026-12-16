@@ -69,24 +69,24 @@ RUN /home/ue4/UnrealEngine/Engine/Build/BatchFiles/RunUAT.sh \
         -cook -build -stage -prereqs -pak -archive \
         -archivedirectory=/$UE_PROJECT_NAME
 
+
+# ============================================
+# Stage 2: Runtime
+# ============================================
+# Use a lighter runtime image for the final, smaller container image.
+# This image only contains the necessary shared libraries and engine binaries to run the packaged game, not build it.
+FROM ghcr.io/epicgames/unreal-engine:dev-slim-5.7
+
+ENV UE_PROJECT_NAME="ToonTanks"
+
+# Set the working directory for the runtime container.
+WORKDIR /$UE_PROJECT_NAME
+
+# Copy the packaged files from the builder stage's archive directory to the current stage's working directory.
+COPY --from=builder /tmp/dist/LinuxServer ./
+
 # Run unit tests.
 ENTRYPOINT ["./run.sh", "-u"]
-
-
-# # ============================================
-# # Stage 2: Runtime
-# # ============================================
-# # Use a lighter runtime image for the final, smaller container image.
-# # This image only contains the necessary shared libraries and engine binaries to run the packaged game, not build it.
-# FROM ghcr.io/epicgames/unreal-engine:dev-slim-5.7
-
-# ENV UE_PROJECT_NAME="ToonTanks"
-
-# # Set the working directory for the runtime container.
-# WORKDIR /$UE_PROJECT_NAME
-
-# # Copy the packaged files from the builder stage's archive directory to the current stage's working directory.
-# COPY --from=builder /tmp/dist/LinuxServer ./
 
 # # Define the command to run when the container starts.
 # # It executes the project's start-up script with specific command-line arguments:

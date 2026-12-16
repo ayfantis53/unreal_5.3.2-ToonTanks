@@ -55,7 +55,3 @@ auto ATT_functional_test_tower::destroy_tower() -> void
 
     progress_test_step();
 }
-
-
-
-
