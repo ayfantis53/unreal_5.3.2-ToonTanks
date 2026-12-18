@@ -231,16 +231,9 @@ function run_game()
 # =============================================================================
 function clean_resources()
 { 
-  if [[ $2 == "untracked" ]]; then
+  if [[ $2 == "" ]]; then
     # remove folders that get rebuilt.
-    rm -rf \
-      $PWD/.vscode \
-      $PWD/Binaries \
-      $PWD/Build \
-      $PWD/DerivedDataCache \
-      $PWD/Intermediate \
-      $PWD/Linux \
-      $PWD/Saved
+    git clean -fdX
 
     echo "All untracked files removed!"
   # Clean all core files out of $UNREAL_ENGINE binaries.
@@ -248,18 +241,6 @@ function clean_resources()
     find "$UNREAL_ENGINE"/Engine/Binaries/Linux/ -type f -name "core.Unreal*" -delete
 
     echo "All *.core files in binaries removed!"
-  # Clean all artifacts out of directory.
-  elif [[ $2 == "" ]]; then
-        rm -rf \
-                "$PWD"/.vscode \
-                "$PWD"/Binaries \
-                "$PWD"/Build \
-                "$PWD"/DerivedDataCache \
-                "$PWD"/Intermediate \
-                "$PWD"/Linux \
-                "$PWD"/Saved
-
-        echo "All build-artifacts folders removed!"
   # Incorrect input.
   else
       echo -e "${RED}ERROR:${NC} Invalid Args For!: $1" >&2

@@ -145,11 +145,8 @@ Tank game built in cpp (No Blueprints)
 - Cleanup
     * Commands:
         ```bash
-        # Cleanup folders: /.vscode, /Binaries, /Build, /DerivedDataCache, /Intermediate, /Linux, /Saved.
-        ./run.sh -x
-
         # Cleanup all untracked folders/files (Everything in .gitignore file).
-        ./run.sh -x untracked
+        ./run.sh -x
 
         # Cleanup core files in $UNREAL_ENGINE binaries repo.
         ./run.sh -x bin
